@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+font-family: Arial;
+margin:0;
+background: linear-gradient(to left,white,lightgrey,white);
+}
+
+header{
+color:silver;
+padding:15px;
+text-align:center;
+border-radius:50px;
+animation:colorchange 3s infinite;
+}
+
+@keyframes colorchange{
+0%{background:linear-gradient(to right,lightpink,white);}
+50%{background:linear-gradient(to right,lightblue,white);}
+100%{background:linear-gradient(to right,lightgrey,white);}
+}
+
+.search{
+text-align:center;
+margin-top:10px;
+}
+
+.search input{
+width:30%;
+padding:8px;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+display:flex;
+flex-wrap:wrap;
+gap:20px;
+justify-content:center;
+padding:30px;
+}
+
+.product{
+background:linear-gradient(to right,lightgrey,white);
+padding:20px;
+width:220px;
+text-align:center;
+border-radius:10px;
+box-shadow:0px 4px 8px grey;
+}
+
+.product img{
+width:100%;
+border-radius:10px;
+}
+
+button{
+background:aliceblue;
+border:none;
+padding:6px 10px;
+border-radius:5px;
+cursor:pointer;
+}
+
+.cart{
+text-align:right;
+margin:10px;
+position:relative;
+}
+
+.cart button{
+font-size:28px;
+border-radius:100%;
+}
+
+#count{
+background:red;
+color:white;
+font-size:14px;
+border-radius:50%;
+padding:3px 7px;
+position:absolute;
+top:-5px;
+right:-5px;
+}
+
+</style>
+
+<title>Doremon Pocket</title>
+</head>
+
+<body>
+
+<header>
+<h1>😺 DOREMON POCKET</h1>
+</header>
+
+<div class="search">
+<input type="text" id="search" placeholder="search product..." onkeyup="searchProduct()">
+</div>
+
+<div class="cart">
+<button onclick="location.href='index6.html'">👤</button>
+<button onclick="location.href='index3.html'">🛒</button>
+<span id="count">0</span>
+</div>
+
+<div class="container" id="products">
+
+<div class="product">
+<img src="https://tse3.mm.bing.net/th/id/OIP.i5Zn-Wwixm5se69lpTUZ6QHaHd">
+<h3>BAMBOO-COPTER</h3>
+<p class="price">₹9</p>
+<input type="number" value="1" min="1">
+<button onclick="addToCart(this)">Add to Cart</button><button onclick="location.href='index7.html'">BUY</button>
+</div>
+
+<div class="product">
+<img src="https://tse3.mm.bing.net/th/id/OIP.vxLeA2U3L-2DdC2P1ZRXsAHaEK?rs=1&pid=ImgDetMain&o=7&rm=3">
+<h3>BIG LIGHT</h3>
+<p class="price">₹9</p>
+<input type="number" value="1" min="1">
+<button onclick="addToCart(this)">Add to Cart</button><button onclick="location.href='index8.html'">BUY</button>
+</div>
+
+<div class="product">
+<img src="https://lh6.googleusercontent.com/_k-zdTjSD5bc/TaJaUGgDC_I/AAAAAAAAAJ8/qe72ujgSPsM/w1200-h630-p-k-no-nu/doraemon-papercraft-anywhere-door.jpg">
+<h3>ANTWHERE DOOR</h3>
+<p class="price">₹9</p>
+<input type="number" value="1" min="1">
+<button onclick="addToCart(this)">Add to Cart</button><button onclick="location.href='index9.html'">BUY</button>
+</div>
+
+<div class="product">
+<img src="https://ih1.redbubble.net/image.3009981407.5367/flat%2C750x%2C075%2Cf-pad%2C750x1000%2Cf8f8f8.jpg">
+<h3>MEMORY BREAD</h3>
+<p class="price">₹9</p>
+<input type="number" value="1" min="1">
+<button onclick="addToCart(this)">Add to Cart</button><button onclick="location.href='index10.html'">BUY</button>
+</div>
+<div class="product">
+<img src="https://tse2.mm.bing.net/th/id/OIP.vcOtl_ae8K9Otm5SADm9TQHaEf?w=820&h=497&rs=1&pid=ImgDetMain&o=7&rm=3">
+<h3>TIME MACHINE</h3>
+<p class="price">₹9</p>
+<input type="number" value="1" min="1">
+<button onclick="addToCart(this)">Add to Cart</button><button onclick="location.href='index11.html'">BUY</button>
+</div>
+
+<div class="product">
+<img src="https://tse3.mm.bing.net/th/id/OIP.C1lHuC41d0yIqOEnyNQKMwHaEK">
+<h3>SMALL LIGHT</h3>
+<p class="price">₹19</p>
+<input type="number" value="1" min="1">
+<button onclick="addToCart(this)">Add to Cart</button><button onclick="location.href='index12.html'">BUY</button>
+</div>
+
+<div class="product">
+<img src="https://tse4.mm.bing.net/th/id/OIP.ez-bC0yTjdA1Tc0RzIU5MAHaEK?rs=1&pid=ImgDetMain&o=7&rm=3">
+<h3>TRANSLATION JELLY</h3>
+<p class="price">₹19</p>
+<input type="number" value="1" min="1">
+<button onclick="addToCart(this)">Add to Cart</button><button onclick="location.href='index13.html'">BUY</button>
+</div>
+
+<div class="product">
+<img src="https://tse3.mm.bing.net/th/id/OIP.F3TYO7OA8VXWiouQ07n1pwHaDa?rs=1&pid=ImgDetMain&o=7&rm=3">
+<h3>INVISIBLE CLOAK</h3>
+<p class="price">₹19</p>
+<input type="number" value="1" min="1">
+<button onclick="addToCart(this)">Add to Cart</button><button onclick="location.href='index14.html'">BUY</button>
+</div>
+
+<div class="product">
+<img src="https://media.baamboozle.com/uploads/images/124918/1612084716_24280">
+<h3>DRESS-UP CAMERA</h3>
+<p class="price">₹19</p>
+<input type="number" value="1" min="1">
+<button onclick="addToCart(this)">Add to Cart</button><button onclick="location.href='index15.html'">BUY</button>
+</div>
+
+<div class="product">
+<img src="https://th.bing.com/th/id/R.4c429d0defe00078490d2f02f89a818a?rik=9oornORYzUkfbg&riu=http%3a%2f%2fmoshimodogu.com%2f_img%2fcut%2fgulliver-tunnel.png&ehk=TPntFt7%2fJNyWvg3pVpw28akXcYYdI2Cfw49TBJ2YQJA%3d&risl=&pid=ImgRaw&r=0">
+<h3>GULLIVER TUNNEL</h3>
+<p class="price">₹19</p>
+<input type="number" value="1" min="1">
+<button onclick="addToCart(this)">Add to Cart</button><button onclick="location.href='index16.html'">BUY</button>
+</div>
+</div>
+
+<script>
+
+let total=0;
+let count=0;
+
+function addToCart(btn){
+
+let product=btn.parentElement;
+
+let name=product.querySelector("h3").innerText;
+
+let price=product.querySelector(".price").innerText.replace("₹","");
+price=Number(price);
+
+let qty=product.querySelector("input").value;
+
+let itemTotal=price*qty;
+
+total+=itemTotal; 
+count+=Number(qty);
+
+document.getElementById("count").innerText=count;
+
+let li=document.createElement("li");
+
+li.innerHTML=name+" ₹"+price+" x "+qty+" = ₹"+itemTotal;
+
+let cartData=localStorage.getItem("cartData") || "";
+cartData+=li.outerHTML;
+
+localStorage.setItem("cartData",cartData);
+localStorage.setItem("total",total);
+localStorage.setItem("count",count);
+
+}
+
+function searchProduct(){
+let input=document.getElementById("search").value.toLowerCase();
+let products=document.querySelectorAll(".product");
+
+products.forEach(p=>{
+let name=p.querySelector("h3").innerText.toLowerCase();
+p.style.display = name.includes(input) ? "" : "none";
+});
+}
+
+function loadCount(){
+if(localStorage.getItem("count")){
+document.getElementById("count").innerText=localStorage.getItem("count");
+}
+}
+
+loadCount();
+
+</script>
+
+</body>
+</html>

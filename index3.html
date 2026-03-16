@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(to right,white,lightgrey);
+text-align:center;
+}
+
+.cart_box{
+width:350px;
+margin:auto;
+background:white;
+padding:20px;
+box-shadow:0px 10px 20px grey;
+}
+
+ul{
+list-style:none;
+padding:0;
+}
+
+li{
+margin:10px;
+}
+
+button{
+padding:6px 10px;
+margin:5px;
+cursor:pointer;
+}
+
+.remove{
+background:red;
+color:white;
+border:none;
+border-radius:4px;
+}
+
+.continue{
+background:green;
+color:white;
+border:none;
+border-radius:4px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Your Cart</h1>
+
+<div class="cart_box">
+
+<ul id="cart"></ul>
+
+<h3>Total ₹<span id="total">0</span></h3>
+
+<button onclick="clearCart()">Clear Cart</button>
+
+<button class="continue" onclick="location.href='index2.html'">
+Continue Shopping
+</button>
+
+</div>
+
+<script>
+
+let total=0;
+
+function removeItem(btn,price){
+
+btn.parentElement.remove();
+
+total-=price;
+
+document.getElementById("total").innerText=total;
+
+localStorage.setItem("cartData",document.getElementById("cart").innerHTML);
+localStorage.setItem("total",total);
+
+}
+
+function clearCart(){
+
+document.getElementById("cart").innerHTML="";
+document.getElementById("total").innerText=0;
+
+localStorage.clear();
+
+}
+
+function loadCart(){
+
+if(localStorage.getItem("cartData")){
+
+document.getElementById("cart").innerHTML=localStorage.getItem("cartData");
+
+total=Number(localStorage.getItem("total"));
+
+document.getElementById("total").innerText=total;
+
+}
+
+}
+
+loadCart();
+
+</script>
+
+</body>
+</html>

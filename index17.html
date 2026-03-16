@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+    font-family: Arial;
+    text-align:center;
+    background:linear-gradient(to right,white,lightgrey);
+}
+
+.container{
+    display:flex;
+    justify-content:center;
+    padding:40px;
+}
+
+.buy{
+    box-shadow:0px 10px 20px grey;
+    padding:30px;
+    border-radius:10px;
+    background:white;
+    transition:0.4s;
+}
+
+.buy:hover{
+    transform:scale(1.04);
+}
+
+.buy img{
+    width:250px;
+    padding:20px;
+}
+
+button{
+    font-size:18px;
+    padding:10px 15px;
+    margin:10px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.pay{
+    background:green;
+    color:white;
+}
+
+.shop{
+    background:orange;
+    color:white;
+}
+
+</style>
+
+<title>Payment</title>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="buy">
+
+<h1>PAY NOW</h1>
+
+<img src="https://www.qr-code-generator.com/wp-content/themes/qr/new_structure/assets/media/images/api_page/qrcodes/bw/Api_page_-_QR-Code-Generator_com-3.png">
+
+<h3>TOTAL PAY: ₹ <span id="total">0</span></h3>
+
+<button class="pay" onclick="pay()">PAY</button>
+
+<button class="shop" onclick="location.href='index2.html'">
+GO TO SHOP
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+function loadTotal(){
+
+let total=localStorage.getItem("total") || 9;
+
+document.getElementById("total").innerText=total;
+
+}
+
+function pay(){
+
+alert("✅ Payment Successful");
+
+localStorage.clear();
+
+}
+
+loadTotal();
+
+</script>
+
+</body>
+</html>
